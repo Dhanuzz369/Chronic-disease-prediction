@@ -1,0 +1,14 @@
+import joblib
+import numpy as np
+
+model = joblib.load("models/heart_model.pkl")
+
+safe_input = [[
+    20.0, 0, 0, 0, 0, 0, 0, 0, 2, 1,
+    0, 1, 4, 8, 0, 0, 0
+]]
+
+proba = model.predict_proba(safe_input)[0]
+print(f"🧠 Probability of No Disease: {proba[0]:.4f}")
+print(f"⚠️ Probability of Disease: {proba[1]:.4f}")
+print("Prediction:", "Disease Present" if proba[1] >= 0.5 else "No Disease")
